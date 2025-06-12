@@ -27,7 +27,7 @@ class UserController extends Controller
         }
 
         return response()->json([
-            'message' => 'User already exists'
+            'message' => 'User already exists hence cannot add'
         ], 409);
     }
     public function Login(Request $request)
