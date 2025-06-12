@@ -50,4 +50,10 @@ class UserController extends Controller
             'message' => 'Invalid credentials'
         ], 401);
     }
+    public function view()
+    {
+        return response()->json([
+             "message" => "you are authenticated"
+        ], 200);
+    }
 }
