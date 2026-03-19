@@ -16,4 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
+    })->withSchedule(function ($schedule) {
+        $schedule->command('start:call')->everyMinute()
+            ->withoutOverlapping()
+            ->onFailure(function () {
+                Log::error('The job failed to run.');
+            });
     })->create();

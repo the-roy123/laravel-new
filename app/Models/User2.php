@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class User2 extends Model
+{
+    //
+    public $timestamps=false;
+    public function role()
+    {
+        return $this->belongsToMany(Roles::class,'user_roles');
+    }
+}
